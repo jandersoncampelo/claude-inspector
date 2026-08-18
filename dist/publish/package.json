@@ -1,0 +1,17 @@
+{
+  "name": "claude-inspector",
+  "version": "0.1.0",
+  "description": "Inspect your ~/.claude directory in the browser",
+  "license": "MIT",
+  "bin": {
+    "claude-inspector": "bin/claude-inspector.js"
+  },
+  "files": [
+    "bin/",
+    "server/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "commonjs"
+}

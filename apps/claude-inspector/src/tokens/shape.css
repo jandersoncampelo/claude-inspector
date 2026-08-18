@@ -1,0 +1,17 @@
+/* Claude Inspector — radii, borders, elevation. Elevation is rare: panels are
+   flat and separated by 1px borders. Shadows appear only on things that float. */
+:root {
+  --radius-xs: 3px;   /* heatmap cells */
+  --radius-sm: 4px;   /* pills, tool-call blocks, <pre> */
+  --radius-md: 6px;   /* inputs, icon buttons */
+  --radius-lg: 8px;   /* panels, cards, chat bubbles, tooltips */
+  --radius-pill: 9999px;
+
+  --border-width: 1px;
+  --border-accent-width: 3px;  /* project row left rail */
+  --border-plan-width: 2px;    /* selected plan left rail */
+
+  --shadow-drawer: -24px 0 60px rgba(0, 0, 0, 0.45);
+  --shadow-tooltip: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  --shadow-none: none;
+}

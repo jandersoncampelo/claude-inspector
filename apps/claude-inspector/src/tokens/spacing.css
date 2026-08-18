@@ -1,0 +1,68 @@
+/* Claude Inspector — spacing & layout.
+   Half-steps (6px, 10px, 14px) are load-bearing: the console fits three columns
+   and ~40 rows on one screen because nothing is padded on an 8px grid. */
+:root {
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* layout */
+  --shell-pad: var(--space-2-5);
+  --panel-gap: var(--space-2-5);
+  --panel-pad-x: var(--space-3-5);
+  --panel-pad-y: var(--space-2-5);
+  --panel-body-pad: var(--space-4);
+  --header-height: 56px;
+  --drawer-header-height: 48px;
+  --col-projects: 420px;
+  --col-detail: 380px;
+  --drawer-width: 840px;
+  --drawer-max-width: 92vw;
+  --search-width: 280px;
+  --plan-preview-max-h: 150px;
+
+  /* Panel floors. Every panel that shares column space grows from one of these,
+     so a column's height requirement is the sum of its floors — not the sum of
+     whatever its content happens to measure. */
+  /* 190px leaves the line chart ~140px of plot area once its axis and legend are
+     subtracted. Below roughly 150px the plot collapses to ~40px and stops reading
+     as a trend at all, so this floor is about legibility, not taste. */
+  --chart-panel-min-h: 190px;
+  --plans-panel-min-h: 130px;
+  --config-panel-min-h: 160px;
+  --sessions-panel-min-h: 115px;
+  /* Measured natural height of the 7-row days grid plus the panel's own chrome. */
+  --heatmap-panel-max-h: 260px;
+
+  /* Floor for the three-column grid. The binding column is the middle one, whose
+     HeatmapCard is a fixed 260px block the other two flex around:
+     190 + 260 + 115 + 20px of gaps = 585, plus the grid's own 20px padding.
+     Under this the shell scrolls as a whole — one bar at the window edge instead
+     of one per column, and nothing gets clipped. */
+  --console-min-h: 605px;
+  /* Thumb width. 8px is the smallest that stays a comfortable drag target;
+     the OS default here is 16px with arrow buttons. */
+  --scrollbar-size: 8px;
+
+  /* controls */
+  --control-h-xs: 22px;
+  --control-h-sm: 26px;
+  --control-h-md: 30px;
+
+  /* data grids */
+  --heat-cell: 18px;
+  --heat-gap: 3px;
+  --heat-legend-cell: 14px;
+  --hour-cell-h: 22px;
+  --hour-label-col: 90px;
+  --day-label-col: 28px;
+  --accent-bar: 3px;
+}

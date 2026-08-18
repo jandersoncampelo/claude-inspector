@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Design tokens — single source of truth for colors, spacing, shape,
+   typography and motion. See src/tokens/*.css and the imported design
+   system's readme.md for the rules these values encode. */
+@import "./tokens/colors.css";
+@import "./tokens/spacing.css";
+@import "./tokens/shape.css";
+@import "./tokens/typography.css";
+@import "./tokens/motion.css";
+
+/* Scrollbars.
+   Chrome on Windows draws a 16px light-grey bar with arrow buttons at each end,
+   which on a slate-950 console reads as six pieces of broken UI rather than six
+   scroll regions. Restyle them into thin, trackless, theme-matched bars.
+
+   Chrome honours `::-webkit-scrollbar` *only* when `scrollbar-width` and
+   `scrollbar-color` are absent from the cascade, so the standard properties live
+   behind an @supports the WebKit path can't match — Firefox takes that branch. */
+*::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: calc(var(--scrollbar-size) / 2);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Kills the arrow buttons outright — WebKit reserves space for them otherwise. */
+*::-webkit-scrollbar-button {
+  display: none;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+/* Every internal scroll region in the console uses this instead of bare
+   `overflow-y-auto`, for two reasons:
+
+   1. Tailwind's `overflow-y-auto` sets only the Y axis, but CSS then promotes
+      the X axis from `visible` to `auto`. A vertical bar eats 8px of width,
+      that pushes fixed-width content (the heatmap grid, mono table columns)
+      past the edge, and a *horizontal* bar appears as a side effect. Pinning
+      `overflow-x: hidden` breaks that cascade.
+   2. `scrollbar-gutter: stable` reserves the 8px up front, so content doesn't
+      reflow at the moment data arrives and the bar first appears. */
+@utility scroll-y {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* For the one region that genuinely scrolls sideways: the 24-hour heatmap,
+   whose 600px minimum can't be made to fit a 380px column. */
+@utility scroll-x {
+  overflow-x: auto;
+}

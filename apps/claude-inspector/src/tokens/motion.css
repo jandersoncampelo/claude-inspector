@@ -1,0 +1,22 @@
+/* Claude Inspector — motion. Two ideas only: color crossfades on hover/press,
+   and one 220ms drawer slide. Nothing bounces, nothing scales on hover. */
+:root {
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: ease;
+
+  --dur-instant: 150ms;   /* heatmap cell transform */
+  --dur-fast: 150ms;      /* color transitions on hover */
+  --dur-fade: 180ms;      /* scrim fade in */
+  --dur-drawer: 220ms;    /* drawer slide */
+  --dur-toggle: 300ms;    /* segmented control slider */
+}
+
+@keyframes dc-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dc-slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

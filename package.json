@@ -1,0 +1,56 @@
+{
+  "name": "claude-inspector",
+  "version": "0.1.0",
+  "license": "MIT",
+  "bin": {
+    "claude-inspector": "dist/publish/bin/claude-inspector.js"
+  },
+  "files": [
+    "dist/publish/bin/",
+    "dist/publish/server/",
+    "bin/"
+  ],
+  "scripts": {
+    "dev": "npx nx serve server",
+    "build": "npx nx build server",
+    "package": "npx nx package server"
+  },
+  "private": false,
+  "devDependencies": {
+    "@nx/js": "22.6.2",
+    "@nx/react": "^22.6.2",
+    "@nx/vite": "22.6.2",
+    "@nx/web": "22.6.2",
+    "@swc-node/register": "1.11.1",
+    "@swc/core": "1.15.8",
+    "@swc/helpers": "0.5.18",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "@vitest/ui": "~4.0.0",
+    "esbuild": "^0.27.5",
+    "jiti": "2.4.2",
+    "jsdom": "~22.1.0",
+    "nx": "22.6.2",
+    "prettier": "^2.6.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "react-router": "^7.13.2",
+    "recharts": "^3.8.1",
+    "remark-gfm": "^4.0.1",
+    "tailwindcss": "^4.2.2",
+    "tslib": "^2.3.0",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.2",
+    "vite": "^8.0.0",
+    "vitest": "~4.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ]
+}

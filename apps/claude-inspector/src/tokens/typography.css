@@ -1,0 +1,46 @@
+/* Claude Inspector — typography.
+   The app ships NO webfonts: it renders in the platform UI stack for prose and
+   the platform mono stack for every number. Numbers are ALWAYS mono. */
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* size scale — dense by design; 9.5px/10px exist only for mono all-caps labels */
+  --size-micro: 9.5px;
+  --size-2xs: 10px;
+  --size-xs: 10.5px;
+  --size-sm: 11px;
+  --size-table: 11.5px;
+  --size-row: 12px;
+  --size-title: 12.5px;
+  --size-base: 13px;
+  --size-body: 14px;
+  --size-kpi: 16px;
+  --size-lg: 18px;
+  --size-stat: 24px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --tracking-label: 0.05em;   /* mono uppercase KPI labels */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  /* composed roles */
+  --type-panel-title: var(--weight-semibold) var(--size-title) / var(--leading-tight) var(--font-sans);
+  --type-brand: var(--weight-semibold) var(--size-base) / var(--leading-tight) var(--font-sans);
+  --type-kpi-value: var(--weight-semibold) var(--size-kpi) / 1.2 var(--font-mono);
+  --type-kpi-label: var(--weight-regular) var(--size-micro) / 1.2 var(--font-mono);
+  --type-stat-value: var(--weight-bold) var(--size-stat) / 1.15 var(--font-sans);
+  --type-row-primary: var(--weight-medium) var(--size-row) / var(--leading-tight) var(--font-sans);
+  --type-row-meta: var(--weight-regular) var(--size-xs) / 1.3 var(--font-mono);
+  --type-table-cell: var(--weight-regular) var(--size-table) / 1.35 var(--font-sans);
+  --type-table-number: var(--weight-regular) var(--size-table) / 1.35 var(--font-mono);
+  --type-pill: var(--weight-regular) var(--size-xs) / 1.2 var(--font-sans);
+  --type-body: var(--weight-regular) var(--size-body) / var(--leading-normal) var(--font-sans);
+  --type-code: var(--weight-regular) var(--size-row) / var(--leading-normal) var(--font-mono);
+}

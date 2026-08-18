@@ -1,0 +1,3 @@
+{"type":"summary","summary":"Implement search feature","leafUuid":"abc123"}
+{"type":"user","message":{"role":"user","content":"How do I implement a search feature in React?"},"timestamp":"2026-08-14T10:00:00.000Z"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"You can build a search command palette with a debounced input and keyboard navigation."}]},"timestamp":"2026-08-14T10:00:05.000Z"}

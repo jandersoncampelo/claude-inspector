@@ -1,0 +1,3 @@
+# Ensure the npx launcher's shebang stays LF so the published CLI runs on POSIX,
+# regardless of a contributor's core.autocrlf setting.
+bin/** text eol=lf

@@ -1,0 +1,134 @@
+/* Claude Inspector — color system.
+   Base ramp is the Tailwind "slate" scale used verbatim by the app,
+   plus the six accent hues the telemetry UI assigns semantic meaning to. */
+:root {
+  /* --- neutral ramp (Tailwind slate) --- */
+  --slate-950: #020617;
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --white: #ffffff;
+
+  /* --- accent hues --- */
+  --blue-900: #1e3a8a;
+  --blue-800: #1e40af;
+  --blue-600: #2563eb;
+  --blue-500: #3b82f6;
+  --blue-400: #60a5fa;
+  --blue-300: #93c5fd;
+  --green-500: #22c55e;
+  --green-400: #4ade80;
+  --amber-500: #f59e0b;
+  --amber-400: #fbbf24;
+  --violet-900: #4c1d95;
+  --violet-500: #8b5cf6;
+  --violet-400: #a78bfa;
+  --violet-300: #c4b5fd;
+  --cyan-900: #164e63;
+  --cyan-500: #06b6d4;
+  --cyan-400: #22d3ee;
+  --cyan-300: #67e8f9;
+  --teal-400: #2dd4bf;
+  --pink-500: #ec4899;
+  --rose-400: #fb7185;
+  --rose-500: #f43f5e;
+
+  /* --- surfaces --- */
+  --surface-app: var(--slate-950);        /* page + drawer body */
+  --surface-panel: var(--slate-900);      /* every card / panel */
+  --surface-raised: var(--slate-800);     /* tooltips, selected rows, segmented track */
+  --surface-inset: rgba(2, 6, 23, 0.6);   /* inputs, pills at rest, <pre> blocks */
+  --surface-row-hover: rgba(30, 41, 59, 0.4);
+  --surface-row-selected: rgba(30, 41, 59, 0.6);
+  --scrim: rgba(4, 5, 7, 0.62);           /* drawer backdrop */
+
+  /* --- borders --- */
+  --border-default: var(--slate-800);
+  --border-subtle: rgba(30, 41, 59, 0.6); /* row dividers inside a panel */
+  --border-strong: var(--slate-700);      /* tooltips, tool-call blocks, kbd caps */
+  --border-focus: var(--blue-600);
+
+  /* --- text --- */
+  --text-primary: var(--white);           /* panel titles only */
+  --text-body: var(--slate-200);
+  --text-row: var(--slate-300);
+  --text-secondary: var(--slate-400);
+  --text-muted: var(--slate-500);         /* labels, metadata, empty states */
+  --text-faint: var(--slate-600);         /* placeholders, chevrons, previews */
+
+  /* --- semantic telemetry colors (never repurpose) --- */
+  --metric-input: var(--blue-400);
+  --metric-output: var(--green-400);
+  --metric-cache: var(--slate-500);
+  --metric-cache-write: var(--violet-400);
+  --metric-cost: var(--amber-400);
+  --metric-sessions: var(--violet-400);
+  --metric-projects: var(--cyan-400);
+  --metric-plans: var(--pink-500);
+
+  /* --- state colors --- */
+  --state-active: var(--green-500);        /* "Ativo", "Instalado" badges */
+  --state-config: var(--amber-500);
+  --state-event: var(--blue-500);
+  --state-skill: var(--violet-400);
+  --tag-plan-bg: rgba(76, 29, 149, 0.5);
+  --tag-plan-fg: var(--violet-300);
+  --tag-agent-bg: rgba(22, 78, 99, 0.5);
+  --tag-agent-fg: var(--cyan-300);
+  --pill-active-bg: rgba(30, 58, 138, 0.4);
+  --pill-active-fg: var(--blue-300);
+
+  /* --- chat roles --- */
+  --chat-user-bg: rgba(30, 58, 138, 0.3);
+  --chat-user-border: rgba(30, 64, 175, 0.5);
+  --chat-user-label: var(--blue-400);
+  --chat-assistant-bg: rgba(30, 41, 59, 0.5);
+  --chat-assistant-border: rgba(51, 65, 85, 0.5);
+  --chat-assistant-label: var(--green-400);
+  --chat-system-bg: rgba(15, 23, 42, 0.5);
+  --chat-system-border: var(--slate-800);
+  --tool-call-fg: var(--cyan-400);
+  --tool-result-fg: var(--teal-400);
+
+  /* --- project accent rotation (left border of project rows) --- */
+  --accent-1: var(--blue-500);
+  --accent-2: var(--green-500);
+  --accent-3: var(--violet-400);
+  --accent-4: var(--amber-500);
+  --accent-5: var(--pink-500);
+  --accent-6: var(--cyan-500);
+
+  /* --- heatmap intensity: cool -> warm -> hot --- */
+  --heat-0: rgba(30, 41, 59, 0.25);
+  --heat-0-border: rgba(30, 41, 59, 0.15);
+  --heat-1: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(34, 211, 238, 0.25));
+  --heat-1-border: rgba(34, 211, 238, 0.08);
+  --heat-2: linear-gradient(135deg, rgba(34, 211, 238, 0.4), rgba(96, 165, 250, 0.55));
+  --heat-2-border: rgba(34, 211, 238, 0.12);
+  --heat-3: linear-gradient(135deg, rgba(251, 191, 36, 0.55), rgba(249, 158, 11, 0.7));
+  --heat-3-border: rgba(251, 191, 36, 0.15);
+  --heat-4: linear-gradient(135deg, rgba(251, 113, 133, 0.7), rgba(244, 63, 94, 0.85));
+  --heat-4-border: rgba(251, 113, 133, 0.2);
+
+  /* --- scrollbars ---
+     The console stacks up to six independent scroll regions on one screen, so
+     the bars have to read as texture, not chrome: no arrow buttons, no track,
+     thumb one step above the panel border. */
+  --scrollbar-thumb: var(--slate-700);
+  --scrollbar-thumb-hover: var(--slate-600);
+  --scrollbar-track: transparent;
+
+  /* --- chart strokes --- */
+  --chart-grid: var(--slate-700);
+  --chart-axis-label: var(--slate-400);
+  --chart-input: var(--blue-500);
+  --chart-output: var(--green-500);
+  --chart-cache: var(--slate-500);
+  --chart-cache-write: var(--violet-400);
+}

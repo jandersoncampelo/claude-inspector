@@ -110,7 +110,7 @@ And join the Nx community:
 
 Run without installing:
 
-    npx claude-inspector
+    npx https://github.com/jandersoncampelo/claude-inspector/releases/download/v0.1.0/claude-inspector-0.1.0.tgz
 
 This starts a local server, opens your browser, and shows an inspector for your `~/.claude` directory.
 

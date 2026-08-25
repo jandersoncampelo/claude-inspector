@@ -1,6 +1,6 @@
 {
-  "name": "claude-inspector",
-  "version": "0.1.0",
+  "name": "@jandersoncampelo/claude-inspector",
+  "version": "0.2.0",
   "description": "Inspect your ~/.claude directory in the browser",
   "license": "MIT",
   "bin": {
@@ -10,8 +10,26 @@
     "bin/",
     "server/"
   ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "inspector",
+    "anthropic",
+    "cli"
+  ],
+  "homepage": "https://github.com/jandersoncampelo/claude-inspector#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jandersoncampelo/claude-inspector.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jandersoncampelo/claude-inspector/issues"
+  },
   "engines": {
     "node": ">=20"
   },
-  "type": "commonjs"
+  "type": "commonjs",
+  "publishConfig": {
+    "access": "public"
+  }
 }

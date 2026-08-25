@@ -110,7 +110,9 @@ And join the Nx community:
 
 Run without installing:
 
-    npx https://github.com/jandersoncampelo/claude-inspector/releases/download/v0.1.0/claude-inspector-0.1.0.tgz
+```sh
+npx @jandersoncampelo/claude-inspector@latest
+```
 
 This starts a local server, opens your browser, and shows an inspector for your `~/.claude` directory.
 
@@ -120,8 +122,35 @@ Flags:
 - `--dir <path>` — inspect a different Claude directory (default: `~/.claude`)
 - `--no-open` — don't open the browser automatically
 
+<details>
+<summary>Install from a GitHub release tarball instead</summary>
+
+Every tagged release also attaches a tarball, so the registry is not a hard dependency:
+
+```sh
+npx https://github.com/jandersoncampelo/claude-inspector/releases/download/v0.1.0/claude-inspector-0.1.0.tgz
+```
+
+</details>
+
 ### Local development
 
-- `npm run dev` — build and serve the app (same mode `npx claude-inspector` uses), via `npx nx serve server`.
+- `npm run dev` — build and serve the app (same mode `npx @jandersoncampelo/claude-inspector` uses), via `npx nx serve server`.
 - `npm run build` — build the server + frontend bundles, via `npx nx build server`.
 - `npm run package` — assemble the publishable npm package into `dist/publish/`, via `npx nx package server`.
+
+### Releasing
+
+Publishing is automated by [`.github/workflows/release.yml`](.github/workflows/release.yml): pushing a
+`v*` tag builds the package, publishes it to npm, and creates a GitHub Release with the tarball attached.
+**The tag is the source of truth for the version** — `scripts/make-publish-package.mjs` reads it from
+`PACKAGE_VERSION`, so the root `package.json` version is only a local fallback.
+
+One-time setup: create an npm **Automation** access token and store it as the repository secret
+`NPM_TOKEN` (Settings → Secrets and variables → Actions).
+
+Then, to cut a release:
+
+```sh
+git tag v0.2.0 && git push origin v0.2.0
+```

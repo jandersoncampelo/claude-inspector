@@ -1,6 +1,6 @@
 {
   "name": "claude-inspector",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "bin": {
     "claude-inspector": "dist/publish/bin/claude-inspector.js"
@@ -15,7 +15,7 @@
     "build": "npx nx build server",
     "package": "npx nx package server"
   },
-  "private": false,
+  "private": true,
   "devDependencies": {
     "@nx/js": "22.6.2",
     "@nx/react": "^22.6.2",

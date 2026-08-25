@@ -1,0 +1,54 @@
+name: release
+
+# Publishes @jandersoncampelo/claude-inspector to npm when you push a tag like v0.2.0.
+# The tag is the single source of truth for the published version.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write   # create the GitHub Release
+  id-token: write   # npm provenance (OIDC)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm ci
+
+      - name: Derive version from tag
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Build publishable package
+        env:
+          PACKAGE_VERSION: ${{ steps.version.outputs.version }}
+        run: npm run package
+
+      # --access public is mandatory for a scoped package: npm defaults @scope/*
+      # to restricted, which a free account cannot publish.
+      - name: Publish to npm
+        working-directory: dist/publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public --provenance
+
+      # Keeps the `npx <tarball-url>` install path working as a fallback.
+      - name: Attach tarball to a GitHub Release
+        working-directory: dist/publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tarball=$(npm pack --silent)
+          gh release create "$GITHUB_REF_NAME" "$tarball" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes

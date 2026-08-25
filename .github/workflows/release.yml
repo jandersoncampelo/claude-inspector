@@ -13,6 +13,9 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # NPM_TOKEN lives in the `production` environment, not in repo secrets —
+    # without this line the secret is simply not injected and the publish 403s.
+    environment: production
     steps:
       - uses: actions/checkout@v4
 

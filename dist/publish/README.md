@@ -128,7 +128,7 @@ Flags:
 Every tagged release also attaches a tarball, so the registry is not a hard dependency:
 
 ```sh
-npx https://github.com/jandersoncampelo/claude-inspector/releases/download/v0.1.0/claude-inspector-0.1.0.tgz
+npx https://github.com/jandersoncampelo/claude-inspector/releases/download/v0.2.0/jandersoncampelo-claude-inspector-0.2.0.tgz
 ```
 
 </details>

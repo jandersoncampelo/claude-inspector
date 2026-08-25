@@ -18,7 +18,7 @@
   "private": true,
   "devDependencies": {
     "@nx/js": "22.6.2",
-    "@nx/react": "^22.6.2",
+    "@nx/react": "22.6.2",
     "@nx/vite": "22.6.2",
     "@nx/web": "22.6.2",
     "@swc-node/register": "1.11.1",
